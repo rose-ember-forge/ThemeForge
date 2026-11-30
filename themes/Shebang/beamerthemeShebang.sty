@@ -1,3 +1,17 @@
+% - - - - - - - - - - - -
+% - - - - - - - - - - - -
+%
+% beamerthemeShebang.sty
+% Part of the ThemeForge Collection
+% Copyright (C) 2026 Raghunandan Rajkumar
+% 
+% This work may be distributed and/or modified under the
+% conditions of the LaTeX Project Public License, either version 1.3c
+% of this license or (at your option) any later version.
+% The latest version of this license is in
+%   https://www.latex-project.org/lppl.txt
+% and version 1.3c or later is part of all distributions of LaTeX
+% version 2008 or later.
 %
 % This work has the LPPL maintenance status `maintained'.
 % The Current Maintainer of this work is Raghunandan Rajkumar.
@@ -8,7 +22,17 @@
 %
 %
 % A monospace-based theme
+% Inspired by terminal sessions
 %
+%
+% Usage:	\usetheme[options]{Shebang}
+%
+% Options:
+%	variant = light|env|dark		Changes colour scheme (default env)
+%	accent = <HEX code>				Overrides the accent colour of the variant
+%	progressbar = true|false 		Adds a terminal-style progress bar [####..........] in the footer (default true)
+%	sectionpage = true|false 		A full slide for each \section (default true)
+%	fonts = true|false 				loads IBM plex mono, if installed 
 %
 %
 % - - - - - - - - - - - -
@@ -61,7 +85,7 @@
       tlmgr install plex}%
   }
   % Maths: newtxmath, a sturdy serif that holds its own next to Plex Mono.
-  \IfFileExists{newtxmath.sty}{%
+  \IfFileExists{newtxmath.sty}{\renewcommand{\rmdefault}{ntxtlf}\RequirePackage{newtxmath}}{%
     \RequirePackage{newtxmath}%
   }{%
     \PackageWarning{beamerthemeShebang}{newtxmath not found, using the

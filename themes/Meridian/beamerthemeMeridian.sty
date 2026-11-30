@@ -1,5 +1,6 @@
 % - - - - - - - - - - - -
 % - - - - - - - - - - - -
+%
 % beamerthemeMeridian.sty
 % Part of the ThemeForge Collection
 % Copyright (C) 2026 Raghunandan Rajkumar
@@ -27,11 +28,13 @@
 % Usage:     \usetheme[options]{Meridian}
 % 
 % Options: 
-%    variant = zenith|horizon|nadir     changes colour scheme (default light)
+%    variant = zenith|horizon|nadir     changes colour scheme (default horizon)
 %    accent = <HEX code>                overrides the accent colour of the variant
 %    progressbar = true|false           adds a slim progress bar in the footline (default true)
 %    sectionpage = true|false           a full slide for each \section (default true)
 %    fonts = true|false                 load Fira Sans/Fira Mono if installed
+%
+%
 % - - - - - - - - - - - -
 % - - - - - - - - - - - -
 \NeedsTeXFormat{LaTeX2e}
@@ -147,6 +150,10 @@
   }
   \IfFileExists{FiraMono.sty}{\RequirePackage[scale=0.88]{FiraMono}}{%
     \PackageWarning{beamerthemeMeridian}{Fira Mono not found, using default fonts. \MessageBreak Install the TeX Live package `fira'.}
+  }
+  % Maths: newtxmath, a sturdy serif that holds its own next to Fira Sans.
+  \IfFileExists{newtxmath.sty}{\renewcommand{\rmdefault}{ntxtlf}\RequirePackage{newtxmath}}{%
+    \PackageWarning{beamerthemeMeridian}{newtxmath not found, using the default maths font.\MessageBreak Install the TeX Live package `newtx'.}
   }
 \fi
 \usefonttheme{professionalfonts}

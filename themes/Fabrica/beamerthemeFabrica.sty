@@ -172,9 +172,20 @@
     }{%
         \PackageWarning{beamerthemeFabrica}{Libertinus not found, using default font. \MessageBreak Install TeX Live package `libertinus'.}
     }
+    % Maths: Libertinus Math, the maths companion of Libertinus Serif.
+    \IfFontExistsTF{LibertinusMath-Regular.otf}{%
+        \RequirePackage{unicode-math}%
+        \setmathfont{LibertinusMath-Regular.otf}%
+    }{%
+        \PackageWarning{beamerthemeFabrica}{Libertinus Math not found, using the default maths font.\MessageBreak Install TeX Live package `libertinus-fonts'.}
+    }
     \else
         \IfFileExists{libertinus.sty}{\RequirePackage{libertinus}}{%
             \PackageWarning{beamerthemeFabrica}{Libertinus not found, using the default font.\MessageBreak Install TeX Live package `libertinus'.}
+        }
+        % Maths: Libertinus Math, the maths companion of Libertinus Serif.
+        \IfFileExists{libertinust1math.sty}{\RequirePackage{libertinust1math}}{%
+            \PackageWarning{beamerthemeFabrica}{Libertinus Math not found, using the default maths font.\MessageBreak Install TeX Live package `libertinust1math'.}
         }
     \fi
 \fi
