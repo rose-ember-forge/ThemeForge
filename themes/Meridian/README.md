@@ -13,10 +13,11 @@ Version 0.1 (October 2026), Works with pdfLaTeX, XeLaTeX, and LuaLaTeX.
 
 Meridian uses fonts available in TeX Live:
 
-| Font | Used for | Package |
-| Fira Sans | all text | `fira`|
-| Fira Mono | code and `\texttt` | `fira` |
-| newtxmath | maths (a serif face)| `newtx` |
+| Font        | Used for             | Package |
+| ----------- | -------------------- | ------- |
+| Fira Sans   | all text             | `fira`  |
+| Fira Mono   | code and `\texttt`   | `fira`  |
+| `newtxmath` | maths (a serif face) | `newtx` |
 
 A full TeX Live installation has these included, and so does Overleaf. If your machine doesn't have them, install them with:
 
@@ -103,8 +104,6 @@ Some accent colours that work well:
 
 Meridian doesn't check the colour contrast for you. Try it first on [Meridian's theme page](https://rose-ember-forge.github.io/ThemeForge/themes/Meridian/), where the squares beside the live slide show the contrast as you pick.
 
-
-
 ## What each part looks like
 
 ### Title page
@@ -135,8 +134,6 @@ Use `[plain, noframenumbering]` on the title slide to hide the footer and keep t
 
 A small line above the title is set in the current section's name, as you wrote it. Before the first `\section` there is no section name, and the title moves up. Give long section names a short form, `\section[Short]{Long name}`, since the frame title uses the short one.
 
-
-
 ### Footer and progress bar
 
 The footer shows the short title no the left and the frame count on the right. Under it, a 2.5 pt progress bar runs the full width of the slide, filling with the accent as the talk goes on. Give a long title a short form so it fits:
@@ -153,8 +150,6 @@ Every `\section{...}` adds a divider slide: a large two-digit section number in 
 
 `\tableofcontents` lists the sections with the same two-digit` numbers in the accent. Subsections are indented under their sections.
 
-
-
 ### Lists
 
 | Level | `itemize`                 | `enumerate`        |
@@ -165,13 +160,9 @@ Every `\section{...}` adds a divider slide: a large two-digit section number in 
 
 Items are spaced a little further apart than in standard beamer, so a list of short points reads easily from the back of a room. Overlays such as `\pause` and `\item<2->` work as usual.
 
-
-
 ### Blocks
 
 Blocks are lightly tinted panels with a coloured bar down the left side. The title, in bold, takes the same colour as the bar. A block with an empty ttle, `\begin{block}{}`, gives a plain tinted panel with the bar.
-
-
 
 ### Standout slides
 
@@ -185,13 +176,9 @@ A slide filled with the accent colour, for one big message:
 
 The text is centred, large, and bold. Standout slides have no footer and aren't counted towards the total.
 
-
-
 ### Figures and tables
 
 Captions are numbered, with the word "Figure" or "Table" in the accent.
-
-
 
 ## Further customisation
 
@@ -209,8 +196,6 @@ The theme's colours are named, and follow the variant and accent you chose.
 | `MeridianAlert`    | `\alert` and `alertblock`              |
 | `MeridianExample`  | `exampleblock`                         |
 | `MeridianOnAccent` | text on the standout slide             |
-
-
 
 ### Your own font
 
@@ -234,8 +219,6 @@ With XeLaTeX or LuaLaTeX: 
  
 Beamer sets slide text in the sans-serif family, so `\setsansfont` is the one that matters.
  
-
-
 
 ## Troubleshooting
 
