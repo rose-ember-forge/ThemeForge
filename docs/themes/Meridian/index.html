@@ -151,13 +151,23 @@
         <details class="panel" id="customise">
         <summary>Customise the accent colour</summary>
         <div class="inner">
-            <div class="swatches" role="group" aria-label="Preset accents">
-            <button type="button" class="swatch" data-hex="#0F766E" aria-pressed="false" aria-label="Teal 0F766E"></button>
-            <button type="button" class="swatch" data-hex="#6B3FA0" aria-pressed="false" aria-label="Plum 6B3FA0"></button>
-            <button type="button" class="swatch" data-hex="#A34A00" aria-pressed="false" aria-label="Amber A34A00"></button>
-            <button type="button" class="swatch" data-hex="#334155" aria-pressed="false" aria-label="Slate 334155"></button>
-            <button type="button" class="swatch" data-hex="#5EC4B6" aria-pressed="false" aria-label="Mint 5EC4B6, for the nadir variant"></button>
-            <button type="button" class="swatch" data-hex="#F2B35E" aria-pressed="false" aria-label="Gold F2B35E, for the nadir variant"></button>
+            <div class="swatch-groups">
+                <div class="swatch-group">
+                    <p class="swatch-label" id="accents-light">For Zenith and Horizon</p>
+                    <div class="swatches" role="group" aria-labelledby="accents-light">
+                        <button type="button" class="swatch" data-hex="#0F766E" aria-pressed="false" aria-label="Teal 0F766E"></button>
+                        <button type="button" class="swatch" data-hex="#6B3FA0" aria-pressed="false" aria-label="Plum 6B3FA0"></button>
+                        <button type="button" class="swatch" data-hex="#A34A00" aria-pressed="false" aria-label="Amber A34A00"></button>
+                        <button type="button" class="swatch" data-hex="#334155" aria-pressed="false" aria-label="Slate 334155"></button>
+                    </div>
+                </div>
+                <div class="swatch-group">
+                    <p class="swatch-label" id="accents-dark">For Nadir</p>
+                    <div class="swatches" role="group" aria-labelledby="accents-dark">
+                        <button type="button" class="swatch" data-hex="#5EC4B6" aria-pressed="false" aria-label="Mint 5EC4B6"></button>
+                        <button type="button" class="swatch" data-hex="#F2B35E" aria-pressed="false" aria-label="Gold F2B35E"></button>
+                    </div>
+                </div>
             </div>
             <div class="picker">
             <label for="accent-input">Or pick any colour</label>

@@ -93,7 +93,7 @@ Some accent colours that work well:
 
 | For `zenith` and `horizon` | For `nadir`   |
 | -------------------------- | ------------- |
-| `0F766E` teal              | `5EC486` mint |
+| `0F766E` teal              | `5EC4B6` mint |
 | `6B3FA0` plum              | `F2B35E` gold |
 | `A34A00` amber             |               |
 | `334155` slate             |               |

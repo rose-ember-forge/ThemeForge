@@ -551,6 +551,21 @@ code {
 	flex-wrap: wrap; 
 	align-items: center; 
 }
+/* Preset accents, grouped by the variants they suit */
+.swatch-groups {
+	display: grid;
+	gap: 16px;
+}
+.swatch-group {
+	display: grid;
+	gap: 8px;
+	align-content: start;
+}
+.swatch-label {
+	margin: 0;
+	font-size: .9rem;
+	color: var(--muted);
+}
 .swatch { 
 	width: 34px; 
 	height: 34px; 
