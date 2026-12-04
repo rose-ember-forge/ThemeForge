@@ -85,12 +85,13 @@
       tlmgr install plex}%
   }
   % Maths: newtxmath, a sturdy serif that holds its own next to Plex Mono.
-  \IfFileExists{newtxmath.sty}{\renewcommand{\rmdefault}{ntxtlf}\RequirePackage{newtxmath}}{%
+  \IfFileExists{newtxmath.sty}{%
+    \renewcommand{\rmdefault}{ntxtlf}%
     \RequirePackage{newtxmath}%
   }{%
     \PackageWarning{beamerthemeShebang}{newtxmath not found, using the
-      default maths font. Install it with:
-      tlmgr install newtx}%
+        default maths font. Install it with:
+        tlmgr install newtx}%
   }
 \fi
 
