@@ -1,4 +1,4 @@
-# ThemeForge
+# [ThemeForge]
 
 Modern themes for LaTeX Beamer.
 
@@ -23,8 +23,10 @@ Modern themes for LaTeX Beamer.
 
 ## Usage
 
-    \usetheme[variant=dark]{Meridian}
+    \usetheme[variant=nadir]{Meridian}
 
 ## Licence
 
 LPPL 1.3c. See LICENSE.
+
+[ThemeForge]: (https://rose-ember-forge.github.io/ThemeForge/)

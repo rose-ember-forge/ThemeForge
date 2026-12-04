@@ -7,7 +7,7 @@ Fabrica is an editorial theme set in a serif typeface and warm paper tones. It h
 \usetheme{Fabrica}
 ```
 
-Version 0.2 (November 2026). Works with pdfLaTeX, XeLaTeX, and LuaLaTeX.
+Version 0.2 (December 2026). Works with pdfLaTeX, XeLaTeX, and LuaLaTeX.
 
 ## Fonts
 
@@ -35,7 +35,7 @@ If Libertinus is missing, Fabrica still compiles, falling back to LaTeX's defaul
 Options go in square brackets before the theme name:
 
 ```latex
-\usetheme[variant = walnut, body-sans]{Fabrica}
+\usetheme[variant = walnut, body=sans]{Fabrica}
 ```
 
 | Option        | Values                     | Default          | What it does                                                                                         |

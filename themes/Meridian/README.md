@@ -7,7 +7,7 @@ Meridian is a clean, light theme with generous whitespace and a single accent co
 \usetheme{Meridian}
 ```
 
-Version 0.1 (October 2026), Works with pdfLaTeX, XeLaTeX, and LuaLaTeX.
+Version 0.2.0 (December 2026), Works with pdfLaTeX, XeLaTeX, and LuaLaTeX.
 
 ## Fonts
 

@@ -1,13 +1,13 @@
 # Shebang
 
-Shebang is a terminal theme. Every slide is set in a monospace font. The frame titles outputs for a prompt command. The footer is designed as a status bar. 
+Shebang is a terminal theme. Every slide is set in a monospace font. The frame titles look like the outputs for a prompt command. The footer is designed as a status bar. 
 
 ```latex
 \documentclass[11pt, aspectiratio=169]{beamer}
 \usetheme{Shebang}
 ```
 
-Version 0.1 (November 2026). Works with pdfLaTeX, XeLaTeX, and LuaLaTeX.
+Version 0.1 (December 2026). Works with pdfLaTeX, XeLaTeX, and LuaLaTeX.
 
 
 
@@ -20,7 +20,7 @@ Shebang, like all themes in ThemeForge, uses fonts available on TeX Live:
 | IBM Plex Mono | all text | plex    |
 | newtxmath     | maths    | newtx   |
 
-A full TeX Live installation will have these. So will OVerleaf. In case your machine doesn't have them the fix is easy:
+A full TeX Live installation will have these. So will Overleaf. In case your machine doesn't have them the fix is easy:
 
 ```sh
 tlmgr install plex newtx
@@ -48,7 +48,7 @@ Options go in square brackets before the theme name:
 | `sectionpage` | `true`/`false`             | `true`           | A divider slide at every `\section`                                         |
 | `fonts`       | `true`/`false`             | `true`           | Loads Plex Mono and newtxmath. Set 'false' to use fonts of your own choice. |
 
-Shebang supports all four core options of ThemeForge (`variant`, `accent`, `progressbar`, and `sectionpage`), so a deck written for Meridian or Fabrica compiles with the same options. The only thing to do it  change the theme name to Shebang: `\usetheme{Shebang}`
+Shebang supports all four core options of ThemeForge (`variant`, `accent`, `progressbar`, and `sectionpage`), so a deck written for Meridian or Fabrica compiles with the same options. The only thing to do is change the theme name to Shebang: `\usetheme{Shebang}`
 
 
 
