@@ -9,6 +9,7 @@ body:
       options:
         - Meridian
         - Fabrica
+        - Shebang
         - The website
     validations:
       required: true
@@ -37,3 +38,16 @@ body:
       label: Error messages
       description: The lines from the .log file around the first error, if there is one.
       render: text
+  - type: textarea
+    id: listfiles
+    attributes:
+      label: file and package versions
+      description: |
+        Please include the output of '\listfiles' from your LaTeX compilation log.
+
+        Add '\listfiles' to the preamble of your document and compile again. The output appears towards the end of the '.log' file.
+      placeholder: |
+        *File list*
+        ...
+      validations:
+        required: false

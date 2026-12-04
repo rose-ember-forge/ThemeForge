@@ -52,6 +52,7 @@ mkdir "%STAGE%"
 copy /y "themes\%T%\beamertheme%T%.sty" "%STAGE%\" >nul
 if exist "themes\%T%\README.md" copy /y "themes\%T%\README.md" "%STAGE%\" >nul
 copy /y "LICENSE" "%STAGE%\" >nul
+copy /y "themes\%T%\CHANGELOG.md" "%STAGE%\" >nul
 
 rem The starter deck, with this theme's name filled in, saved as main.tex.
 rem main.tex is the name Overleaf looks for, and unzipping gives a folder
