@@ -49,5 +49,5 @@ body:
       placeholder: |
         *File list*
         ...
-      validations:
-        required: false
+    validations:
+      required: false
