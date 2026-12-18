@@ -46,6 +46,9 @@
 \RequirePackage[most]{tcolorbox}
 \RequirePackage{iftex}
 \RequirePackage{colortbl}
+\RequirePackage[fit]{truncate}
+% Shorten a footline field to a given width, ending in "..." (needs truncate)
+\providecommand\themeforge@short[2]{{\hfuzz=\maxdimen\hbadness=\@M\def\\{ }\def\and{\unskip, }\let\inst\@gobble\truncate{#1}{#2}}}
 
 
 % - - - - - - - - - - - -
@@ -67,6 +70,16 @@
 \newif\ifshebang@fonts \shebang@fontstrue
 \DeclareOptionBeamer{fonts}[true]{\csname shebang@fonts#1\endcsname}
 
+% Warn about option names the theme does not know (beamer ignores them silently)
+\def\themeforge@checkopt#1=#2\@nil{%
+  \edef\themeforge@key{\zap@space#1 \@empty}%
+  \ifx\themeforge@key\@empty\else
+    \@ifundefined{KV@\@currname @\themeforge@key}{%
+      \PackageWarning{\@currname}{Unknown option `\themeforge@key' ignored}}{}%
+  \fi}
+\edef\themeforge@opts{\@ptionlist{\@currname.\@currext}}%
+\@for\themeforge@opt:=\themeforge@opts\do{%
+  \expandafter\themeforge@checkopt\themeforge@opt=\@nil}
 \ProcessOptionsBeamer
 
 
@@ -196,7 +209,10 @@
 
 
 \ifx\shebang@accent\@empty\else
-  \definecolor{ShebangAccent}{HTML}{\shebang@accent}
+  % accent=<HEX> or any xcolor name/expression (teal, olive, ...)
+  \@ifundefinedcolor{\shebang@accent}
+    {\definecolor{ShebangAccent}{HTML}{\shebang@accent}}
+    {\colorlet{ShebangAccent}{\shebang@accent}}
   \shebang@luminance{ShebangAccent}\shebang@L@accent
   \shebang@luminance{ShebangInk}\shebang@L@ink
   \shebang@luminance{ShebangPaper}\shebang@L@paper
@@ -233,6 +249,10 @@
 
 \renewcommand*{\sfdefault}{\ttdefault}
 \usefonttheme[onlymath]{serif}
+% Leave maths to newtxmath (as Meridian does). Without this, beamer re-declares
+% the maths fonts at \begin{document}; under XeLaTeX that falls back to upright
+% Latin Modern letters: f(x) instead of $f(x)$.
+\usefonttheme{professionalfonts}
 \AtBeginDocument{\frenchspacing}
 
 
@@ -288,7 +308,7 @@
 
 % if blank
 \newcommand\shebang@ifblank[3]{%
-    \setbox0\hbox{#1}%
+    \setbox0\hbox{\let\\\relax#1}%
     \ifdim\wd0=0pt #2\else #3\fi%
 }
 
@@ -341,8 +361,24 @@
     {
         \tl_set:Ne \l_tmpa_tl { \text_purify:n {#1} }
         \tl_set:Ne \l_tmpa_tl { \text_lowercase:V \l_tmpa_tl }
-        \tl_replace_all:Nnn \l_tmpa_tl { ~ } { - }
-        \tl_use:N \l_tmpa_tl
+        % keep whole words up to about 32 characters, then "-...",
+        % the way a shell prompt shortens a long path
+        \seq_set_split:NnV \l_tmpa_seq { ~ } \l_tmpa_tl
+        \tl_clear:N \l_tmpb_tl
+        \bool_set_false:N \l_tmpa_bool
+        \seq_map_inline:Nn \l_tmpa_seq
+            {
+                \bool_lazy_and:nnTF
+                    { ! \tl_if_empty_p:N \l_tmpb_tl }
+                    { \int_compare_p:nNn { \tl_count:N \l_tmpb_tl + \tl_count:n {##1} } > { 32 } }
+                    { \bool_set_true:N \l_tmpa_bool \seq_map_break: }
+                    {
+                        \tl_if_empty:NF \l_tmpb_tl { \tl_put_right:Nn \l_tmpb_tl { - } }
+                        \tl_put_right:Nn \l_tmpb_tl {##1}
+                    }
+            }
+        \bool_if:NT \l_tmpa_bool { \tl_put_right:Nn \l_tmpb_tl { -... } }
+        \tl_use:N \l_tmpb_tl
     }
 \cs_generate_variant:Nn \text_lowercase:n { V }
 \cs_new:Npn \shebang@twodigits #1
@@ -363,7 +399,7 @@
   \ifbeamer@inappendix
     \ {\color{ShebangMuted}|}\ Appendix%
   \else\ifnum\insertsectionnumber>0
-    \ {\color{ShebangMuted}|}\ \insertsectionhead
+    \ {\color{ShebangMuted}|}\ \themeforge@short{0.14\paperwidth}{\secname}
   \fi\fi%
 }
 
@@ -415,10 +451,10 @@
     \node[fill=ShebangAccent, text=ShebangOnAccent, anchor=west,
           minimum height=0.55cm, inner xsep=0.3cm,
           font=\usebeamerfont{footline}\bfseries] (mode) at (0,0.275)
-         {\insertshortauthor};
+         {\themeforge@short{0.2\paperwidth}{\beamer@shortauthor}};
     % short title | section, just after the box
     \node[text=ShebangInk, anchor=west] at ([xshift=0.3cm]mode.east)
-         {\insertshorttitle\shebang@where};
+         {\themeforge@short{0.28\paperwidth}{\beamer@shorttitle}\shebang@where};
     % progress and frame count on the right
     \node[text=ShebangInk, anchor=east] at (\paperwidth-0.3cm,0.275)
          {\ifshebang@progressbar\shebang@progress\quad\fi
