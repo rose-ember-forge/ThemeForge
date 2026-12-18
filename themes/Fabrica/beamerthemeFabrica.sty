@@ -58,11 +58,24 @@
 \DeclareOptionBeamer{progressbar}[true]{\csname fabrica@progressbar#1\endcsname}
 \DeclareOptionBeamer{sectionpage}[true]{\csname fabrica@sectionpage#1\endcsname}
 \DeclareOptionBeamer{fonts}[true]{\csname fabrica@fonts#1\endcsname}
+% Warn about option names the theme does not know (beamer ignores them silently)
+\def\themeforge@checkopt#1=#2\@nil{%
+  \edef\themeforge@key{\zap@space#1 \@empty}%
+  \ifx\themeforge@key\@empty\else
+    \@ifundefined{KV@\@currname @\themeforge@key}{%
+      \PackageWarning{\@currname}{Unknown option `\themeforge@key' ignored}}{}%
+  \fi}
+\edef\themeforge@opts{\@ptionlist{\@currname.\@currext}}%
+\@for\themeforge@opt:=\themeforge@opts\do{%
+  \expandafter\themeforge@checkopt\themeforge@opt=\@nil}
 \ProcessOptionsBeamer
 
 \RequirePackage{tikz}
 \RequirePackage[most]{tcolorbox}
 \RequirePackage{etoolbox}
+\RequirePackage[fit]{truncate}
+% Shorten a footline field to a given width, ending in "..." (needs truncate)
+\providecommand\themeforge@short[2]{{\hfuzz=\maxdimen\hbadness=\@M\def\\{ }\def\and{\unskip, }\let\inst\@gobble\truncate{#1}{#2}}}
 
 \providecommand{\themeforge@ifblank}[3]{%
     \setbox0 \hbox{\let\\\relax#1}%
@@ -117,7 +130,10 @@
 \fi
 
 \ifx\fabrica@accent\@empty\else
-    \definecolor{FabricaAccent}{HTML}{\fabrica@accent}
+    % accent=<HEX> or any xcolor name/expression (teal, olive, ...)
+  \@ifundefinedcolor{\fabrica@accent}
+    {\definecolor{FabricaAccent}{HTML}{\fabrica@accent}}
+    {\colorlet{FabricaAccent}{\fabrica@accent}}
 \fi
 
 \setbeamercolor{normal text}{fg=FabricaInk, bg=FabricaPaper}
@@ -258,10 +274,13 @@
         leftskip = \fabrica@margin,
         rightskip = \fabrica@margin plus 1fil]{frametitle}
         \vskip2.6ex
-        \noindent{\usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}%
-            \strut\insertframetitle}\hfill
-        \themeforge@ifblank{\insertsectionhead}{}{%
-            {\usebeamerfont{section in head}\usebeamercolor[fg]{section in head}\insertsectionhead}}\par
+        \noindent
+        \themeforge@ifblank{\insertsectionhead}{%
+            {\usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}\strut\insertframetitle\par}}{%
+            \parbox[b]{0.66\textwidth}{\raggedright\usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}%
+                \strut\insertframetitle\strut}\hfill
+            \parbox[b]{0.32\textwidth}{\raggedleft\usebeamerfont{section in head}\usebeamercolor[fg]{section in head}%
+                \insertsectionhead\strut}\par}
         \themeforge@ifblank{\insertframesubtitle}{}{%
             {\usebeamerfont{framesubtitle}\usebeamercolor[fg]{framesubtitle}\insertframesubtitle\par}}%
         \vskip0.9ex
@@ -291,7 +310,7 @@
         center
     ]{footline}
         \usebeamerfont{footline}
-        \insertshorttitle\enspace\raisebox{0.35ex}{\tikz\fill[FabricaAccent] (0,0) circle (0.12em);}\enspace\insertframenumber
+        \themeforge@short{0.7\textwidth}{\beamer@shorttitle}\enspace\raisebox{0.35ex}{\tikz\fill[FabricaAccent] (0,0) circle (0.12em);}\enspace\insertframenumber
     \end{beamercolorbox}%
     \iffabrica@progressbar\par\nointerlineskip\fabrica@progressbar\fi
 }
