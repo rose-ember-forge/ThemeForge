@@ -56,11 +56,31 @@
 \DeclareOptionBeamer{progressbar}[true]{\csname meridian@progressbar#1\endcsname}
 \DeclareOptionBeamer{sectionpage}[true]{\csname meridian@sectionpage#1\endcsname}
 \DeclareOptionBeamer{fonts}[true]{\csname meridian@fonts#1\endcsname}
+
+% Warning for option names that the theme does not know
+\def\themeforge@checkopt#1=#2\@nil{%
+  \edef\themeforge@key{\zap@space#1 \@empty}%
+  \ifx\themeforge@key\@empty\else
+    \@ifundefined{KV@\@currname @\themeforge@key}{%
+      \PackageWarning{\@currname}{Unknown Option `\themeforge@key' ignored}
+    }{}%
+  \fi%
+}
+\edef\themeforge@opts{\@ptionlist{\@currname.\@currext}}%
+\@for\themeforge@opt:=\themeforge@opts\do{%
+  \expandafter\themeforge@checkopt\themeforge@opt=\@nil%
+}
+
 \ProcessOptionsBeamer
 
 \RequirePackage{tikz}
 \RequirePackage[most]{tcolorbox}
 \RequirePackage{etoolbox}
+
+\RequirePackage[fit]{truncate}
+% Needed to shorten the footline field to a given width, ending in "..." 
+\povidecommand\themeforge@short[2]{{\hfuzz=\maxdimen\hbadness=\@M\def\\{}\def\and{\unskip, }\let\inst\@gobble\truncate{#1}{#2}}}
+
 
 % A helper command
 % Used later in the theme
@@ -115,7 +135,10 @@
   \meridian@variant@horizon
 \fi
 \ifx\meridian@accent\@empty\else
-  \definecolor{MeridianAccent}{HTML}{\meridian@accent}
+  % accent=<HEX> or any xcolor name/expression (teal, olive, ...)
+  \@ifundefinedcolor{\meridian@accent}
+    {\definecolor{MeridianAccent}{HTML}{\meridian@accent}}
+    {\colorlet{MeridianAccent}{\meridian@accent}}
 \fi
 
 \setbeamercolor{background canvas}{bg=MeridianPaper}
@@ -242,16 +265,14 @@
 % - - - - - - - - - - - -
 
 \newcommand\meridian@progressbar{%
-  \pgfmathsetmacro\meridian@ratio{min(1,\insertframenumber/max(1,\inserttotalframenumber))}%
-  \begin{tikzpicture}
-    \fill[MeridianTrack] (0,0) rectangle (\paperwidth,2.5pt);
-    \fill[MeridianAccent] (0,0) rectangle ({\meridian@ratio*\paperwidth},2.5pt);
-  \end{tikzpicture}}
+  \pgfmathsetlengthmacro\meridian@done{\paperwidth*min(1,\insertframenumber/max(1,\inserttotalframenumber))}%
+  \hbox to\paperwidth{\rlap{\color{MeridianTrack}\rule{\paperwidth}{2.5pt}}%
+  \color{MeridianAccent}\rule{\meridian@done}{2.5pt}\hfil}}
 
 \setbeamertemplate{footline}{%
   \begin{beamercolorbox}[wd=\paperwidth, ht=2.6ex, dp=1.6ex,
                          leftskip=\meridian@margin, rightskip=\meridian@margin]{footline}%
-    \usebeamerfont{footline}\insertshorttitle\hfill
+    \usebeamerfont{footline}\themeforge@short{0.72\textwidth}{\beamer@shorttitle}\hfill
     \insertframenumber\,/\,\inserttotalframenumber
   \end{beamercolorbox}%
   \ifmeridian@progressbar\par\nointerlineskip\meridian@progressbar\fi
@@ -285,10 +306,15 @@
 % 9. Lists
 % - - - - - - - - - - - -
 
-% Itemize list, three levels
-\setbeamertemplate{itemize item}{\raisebox{0.3ex}{\tikz\fill[MeridianAccent] (0,0) circle (0.3ex);}}
-\setbeamertemplate{itemize subitem}{\raisebox{0.3ex}{\tikz\draw[MeridianAccent, line width=0.6pt] (0,0) circle (0.25ex);}}
-\setbeamertemplate{itemize subsubitem}{\raisebox{0.35ex}{\tikz\fill[MeridianMuted] (0,0) rectangle (0.4ex,0.4ex);}}
++% Itemize list, three levels (drawn once, reused from a box)
+\newsavebox\meridian@bulleti \newsavebox\meridian@bulletii \newsavebox\meridian@bulletiii
+\AtBeginDocument{%
+  \sbox\meridian@bulleti{\tikz\fill[MeridianAccent] (0,0) circle (0.3ex);}%
+  \sbox\meridian@bulletii{\tikz\draw[MeridianAccent, line width=0.6pt] (0,0) circle (0.25ex);}%
+  \sbox\meridian@bulletiii{\tikz\fill[MeridianMuted] (0,0) rectangle (0.4ex,0.4ex);}}
+\setbeamertemplate{itemize item}{\raisebox{0.3ex}{\usebox\meridian@bulleti}}
+\setbeamertemplate{itemize subitem}{\raisebox{0.3ex}{\usebox\meridian@bulletii}}
+\setbeamertemplate{itemize subsubitem}{\raisebox{0.35ex}{\usebox\meridian@bulletiii}}
 
 % Enumerate list, three levels
 \setbeamertemplate{enumerate item}{\usebeamercolor[fg]{structure}\bfseries\insertenumlabel.}
