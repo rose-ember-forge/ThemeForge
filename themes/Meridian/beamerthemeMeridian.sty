@@ -79,7 +79,7 @@
 
 \RequirePackage[fit]{truncate}
 % Needed to shorten the footline field to a given width, ending in "..." 
-\povidecommand\themeforge@short[2]{{\hfuzz=\maxdimen\hbadness=\@M\def\\{}\def\and{\unskip, }\let\inst\@gobble\truncate{#1}{#2}}}
+\providecommand\themeforge@short[2]{{\hfuzz=\maxdimen\hbadness=\@M\def\\{}\def\and{\unskip, }\let\inst\@gobble\truncate{#1}{#2}}}
 
 
 % A helper command
@@ -306,7 +306,7 @@
 % 9. Lists
 % - - - - - - - - - - - -
 
-+% Itemize list, three levels (drawn once, reused from a box)
+% Itemize list, three levels (drawn once, reused from a box)
 \newsavebox\meridian@bulleti \newsavebox\meridian@bulletii \newsavebox\meridian@bulletiii
 \AtBeginDocument{%
   \sbox\meridian@bulleti{\tikz\fill[MeridianAccent] (0,0) circle (0.3ex);}%
