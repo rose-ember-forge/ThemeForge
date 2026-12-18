@@ -43,7 +43,7 @@ Options go in square brackets before the theme name:
 | Option        | Values                     | Default          | What it does                                                                |
 | ------------- | -------------------------- | ---------------- | --------------------------------------------------------------------------- |
 | `variant`     | `env`, `light`, `dark`     | `env`            | Colour scheme                                                               |
-| `accent`      | Hex codes, without the `#` | variant's accent | Replaces only the accent colour                                             |
+| `accent`      | Hex code without the `#`, or a colour name such as `teal` | variant's accent | Replaces only the accent colour                                             |
 | `progressbar` | `true`/`false`             | `true`           | The `[###.......]` bar in the status bar. The frame counter stays.          |
 | `sectionpage` | `true`/`false`             | `true`           | A divider slide at every `\section`                                         |
 | `fonts`       | `true`/`false`             | `true`           | Loads Plex Mono and newtxmath. Set 'false' to use fonts of your own choice. |
@@ -177,7 +177,7 @@ The footer is  status bar, like the one in a terminal editor:
 Short author    Short title | Components    [###...]    5/12
 ```
 
-From left to right: the author's name in an accent-coloured box, the short title and the current section. the progress bar, and the frame count. The bar and the section part use the short forms, so provide the short versions in your source file:
+From left to right: the author's name in an accent-coloured box, the short title and the current section. the progress bar, and the frame count. The bar and the section part use the short forms. Anything too long for its place is cut short with "…", so provide the short versions in your source file:
 
 ```latex
 \title[New Beamer]{Modern slides with Beamer}
@@ -196,6 +196,8 @@ Components █
 ```
 
 Divider slides have no status bar and aren't counted towards the total. You can turn them off with `sectionpage=false`.
+
+A long section name is shortened in the path the way a shell would: whole words up to about 32 characters, then `-...`.
 
 
 
@@ -340,5 +342,9 @@ Loading `fontspec` resets the sans-serif font, which beamer uses for all slide t
 | `Warning: accent=... is faint as text on this variant's background or ... is hard to read text on` | Your accent is too close to the background. Pick a lighter one on `env`/`dark`, a darker one on `light` (see [Choosing an accent colour](#choosing-an-accent-colour)). |
 | Title page shows `output.tex` or another name you didn't expect.                                   | The job name differs from the file name (Overleaf, build scripts). Add `\shebangfile{talk.tex}` to your preamble.                                                      |
 | With `fonts=false` and `fontspec`, slides are in Latin Modern Sans                                 | Add `\setsansfont{...}` with the same font as `\setmonofont` (see [Your own font](#your-own-font)).                                                                    |
-| Status bar text overlaps the progress bar                                                          | The short title is too long. Use `\title[Short]{Long title}`.                                                                                                          |
-| Frame count shows `1` or the progress bar is empty                                                 |                                                                                                                                                                        |
+| Status bar text ends in "…"                                                                        | The short title or author is too long for the bar. Use `\title[Short]{Long title}` and `\author[Short]{...}`.                                                          |
+| Frame count shows `1` or the progress bar is empty                                                 | Compile a second time.                                                                                                                                                 |
+| `Warning: Unknown option '...' ignored`                                                            | Check the spelling against [Options](#options). Shebang ignores options it doesn't know. |
+| `! Missing number, treated as zero` after setting `accent`                                         | Use six hex digits or a plain colour name such as `teal`. Mixes like `teal!70!black` don't work as an option; use `\colorlet{ShebangAccent}{teal!70!black}` after `\usetheme` instead. |
+| Title page runs past the status bar                                                                | Too many authors or institutes. About four authors and two institutes fit at 16:9, fewer at 4:3. |
+| Compile times out on Overleaf (free plan: 10 seconds) | Long decks get close to the limit. Compile with pdfLaTeX, which is faster than XeLaTeX. A deck of 70+ slides may still need to be split. |

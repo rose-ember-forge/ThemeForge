@@ -42,7 +42,7 @@ Options go in square brackets before the theme name:
 | Option        | Values                       | Default          | What it does                                                                                                |
 | ------------- | ---------------------------- | ---------------- | ----------------------------------------------------------------------------------------------------------- |
 | `variant`     | `zenith`, `horizon`, `nadir` | `horizon`        | Colour scheme                                                                                               |
-| `accent`      | Hex code, without the `#`    | variant's accent | Replaces only the accent colour                                                                             |
+| `accent`      | Hex code without the `#`, or a colour name such as `teal` | variant's accent | Replaces only the accent colour                                                                             |
 | `progressbar` | `true`/`false`               | `true`           | The slim bar along the bottom of each slide. The frame count stays.                                         |
 | `sectionpage` | `true`/`false`               | `true`           | A divider slide at every `\section`                                                                         |
 | `fonts`       | `true`/`false`               | `true`           | Loads Fira Sans and Fira Mono. Set `false` to use a font of your own (see [Your own font](#your-own-font)). |
@@ -136,7 +136,7 @@ A small line above the title is set in the current section's name, as you wrote 
 
 ### Footer and progress bar
 
-The footer shows the short title no the left and the frame count on the right. Under it, a 2.5 pt progress bar runs the full width of the slide, filling with the accent as the talk goes on. Give a long title a short form so it fits:
+The footer shows the short title no the left and the frame count on the right. Under it, a 2.5 pt progress bar runs the full width of the slide, filling with the accent as the talk goes on. A title too long for the footer is cut short with "…", so give a long title a short form:
 
 ```latex
 \title[New Beamer]{Modern Slides with Beamer}
@@ -155,8 +155,8 @@ Every `\section{...}` adds a divider slide: a large two-digit section number in 
 | Level | `itemize`                 | `enumerate`        |
 | ----- | ------------------------- | ------------------ |
 | 1     | filled dot, accent colour | 1. bold, in accent |
-| 2     | open ring, accent colour  | 1 in accent        |
-| 3     | small square, muted       | 1 in accent        |
+| 2     | open ring, accent colour  | a) in accent       |
+| 3     | small square, muted       | i. in accent       |
 
 Items are spaced a little further apart than in standard beamer, so a list of short points reads easily from the back of a room. Overlays such as `\pause` and `\item<2->` work as usual.
 
@@ -229,5 +229,9 @@ Beamer sets slide text in the sans-serif family, so `\setsansfont` is the one th
 | `Warning: Unknown variant '...', using 'horizon'.`                                                | Check the spelling. Meridian provides `zenith`, `horizon` and `nadir`. The old names `light`, `paper` and `dark` were renamed in November 2026. |
 | The standout slide text is hard to read                                                           | Your accent is too light for `zenith`/`horizon` (or too dark for `nadir`). See [Choosing an accent](#choosing-an-accent).                       |
 | `! Illegal parameter number in definition of \reserved@a`                                         | You wrote the accent with a `#`. Write only the six hex digits: `accent=0F766E`.                                                                |
-| Footer title runs into the frame count                                                            | The title is too long. Use `\title[Short]{Long title}`.                                                                                         |
+| Footer title ends in "…"                                                                          | The title is too long for the footer. Use `\title[Short]{Long title}`.                                                                          |
 | Frame count shows `1` or the progress bar is empty                                                | Compile a second time.                                                                                                                          |
+| `Warning: Unknown option '...' ignored`                                                          | Check the spelling against [Options](#options). Meridian ignores options it doesn't know. |
+| `! Missing number, treated as zero` after setting `accent`                                        | Use six hex digits or a plain colour name such as `teal`. Mixes like `teal!70!black` don't work as an option; use `\colorlet{MeridianAccent}{teal!70!black}` after `\usetheme` instead. |
+| Title page runs off the top or bottom of the slide                                                | Too many authors or institutes. About four authors and two institutes fit at 16:9, fewer at 4:3. |
+| Compile times out on Overleaf (free plan: 10 seconds) | Long decks get close to the limit. Compile with pdfLaTeX, which is faster than XeLaTeX. A deck of 70+ slides may still need to be split. |

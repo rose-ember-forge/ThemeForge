@@ -217,13 +217,15 @@
   \vfill
   \begin{minipage}{0.86\textwidth}
     \raggedright
-    {\usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle\par}
-    \themeforge@ifblank{\insertsubtitle}{}{%
-      \vskip0.8ex
-      {\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par}}
-    \vskip2.2ex
-    {\color{MeridianAccent}\rule{8em}{2pt}\par}
-    \vskip2.2ex
+    % Title, subtitle and the accent rule appear only when there is a title
+    \themeforge@ifblank{\inserttitle}{}{%
+      {\usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle\par}
+      \themeforge@ifblank{\insertsubtitle}{}{%
+        \vskip0.8ex
+        {\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par}}
+      \vskip2.2ex
+      {\color{MeridianAccent}\rule{8em}{2pt}\par}
+      \vskip2.2ex}
     {\usebeamerfont{author}\usebeamercolor[fg]{author}\insertauthor\par}
     \themeforge@ifblank{\insertinstitute}{}{%
       \vskip0.4ex
@@ -308,18 +310,19 @@
 
 % Itemize list, three levels (drawn once, reused from a box)
 \newsavebox\meridian@bulleti \newsavebox\meridian@bulletii \newsavebox\meridian@bulletiii
+% Each box is drawn in its own level's font, so sub-levels keep their smaller size.
 \AtBeginDocument{%
-  \sbox\meridian@bulleti{\tikz\fill[MeridianAccent] (0,0) circle (0.3ex);}%
-  \sbox\meridian@bulletii{\tikz\draw[MeridianAccent, line width=0.6pt] (0,0) circle (0.25ex);}%
-  \sbox\meridian@bulletiii{\tikz\fill[MeridianMuted] (0,0) rectangle (0.4ex,0.4ex);}}
+  \sbox\meridian@bulleti{\usebeamerfont*{itemize item}\tikz\fill[MeridianAccent] (0,0) circle (0.3ex);}%
+  \sbox\meridian@bulletii{\usebeamerfont*{itemize subitem}\tikz\draw[MeridianAccent, line width=0.6pt] (0,0) circle (0.25ex);}%
+  \sbox\meridian@bulletiii{\usebeamerfont*{itemize subsubitem}\tikz\fill[MeridianMuted] (0,0) rectangle (0.4ex,0.4ex);}}
 \setbeamertemplate{itemize item}{\raisebox{0.3ex}{\usebox\meridian@bulleti}}
 \setbeamertemplate{itemize subitem}{\raisebox{0.3ex}{\usebox\meridian@bulletii}}
 \setbeamertemplate{itemize subsubitem}{\raisebox{0.35ex}{\usebox\meridian@bulletiii}}
 
 % Enumerate list, three levels
 \setbeamertemplate{enumerate item}{\usebeamercolor[fg]{structure}\bfseries\insertenumlabel.}
-\setbeamertemplate{enumerate subitem}{\usebeamercolor[fg]{structure}\insertsubenumlabel}
-\setbeamertemplate{enumerate subsubitem}{\usebeamercolor[fg]{structure}\insertsubsubenumlabel}
+\setbeamertemplate{enumerate subitem}{\usebeamercolor[fg]{structure}\alph{enumii})}
+\setbeamertemplate{enumerate subsubitem}{\usebeamercolor[fg]{structure}\roman{enumiii}.}
 \setlength{\leftmargini}{1.4em}
 
 \AtBeginEnvironment{itemize}{\addtolength{\itemsep}{0.35ex}}

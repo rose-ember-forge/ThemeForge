@@ -443,23 +443,27 @@
 \setbeamerfont{footline}{size=\scriptsize}
 \setbeamertemplate{navigation symbols}{}       % no beamer nav icons
 
+% The status bar is built from plain boxes (no TikZ picture per page, which
+% made long decks slow to compile). Height 0.55 cm, text centred in it.
+\newcommand\shebang@barstrut{\vrule height0.36cm depth0.19cm width0pt\relax}
 \setbeamertemplate{footline}{%
-  \begin{tikzpicture}[x=1cm, y=1cm]
-    % the bar itself, full width
-    \fill[ShebangTrack] (0,0) rectangle (\paperwidth,0.55);
-    % name box on the left, in the chrome colour
-    \node[fill=ShebangAccent, text=ShebangOnAccent, anchor=west,
-          minimum height=0.55cm, inner xsep=0.3cm,
-          font=\usebeamerfont{footline}\bfseries] (mode) at (0,0.275)
-         {\themeforge@short{0.2\paperwidth}{\beamer@shortauthor}};
-    % short title | section, just after the box
-    \node[text=ShebangInk, anchor=west] at ([xshift=0.3cm]mode.east)
-         {\themeforge@short{0.28\paperwidth}{\beamer@shorttitle}\shebang@where};
+  \begin{beamercolorbox}[wd=\paperwidth, ht=0.36cm, dp=0.19cm,
+                         leftskip=0pt, rightskip=0pt]{footline}%
+    \usebeamerfont{footline}%
+    % name box on the left, in the chrome colour (left out when there is no author)
+    \shebang@ifblank{\insertshortauthor}{}{%
+      {\setlength\fboxsep{0pt}\colorbox{ShebangAccent}{\shebang@barstrut
+        \hspace{0.3cm}{\color{ShebangOnAccent}\bfseries
+        \themeforge@short{0.2\paperwidth}{\beamer@shortauthor}}\hspace{0.3cm}}}}%
+    % short title | section
+    \hspace{\dimexpr0.3cm+0.3333em}\shebang@barstrut
+    {\color{ShebangInk}\themeforge@short{0.28\paperwidth}{\beamer@shorttitle}\shebang@where}%
+    \hfill
     % progress and frame count on the right
-    \node[text=ShebangInk, anchor=east] at (\paperwidth-0.3cm,0.275)
-         {\ifshebang@progressbar\shebang@progress\quad\fi
-          \insertframenumber/\inserttotalframenumber};
-  \end{tikzpicture}
+    {\color{ShebangInk}\ifshebang@progressbar\shebang@progress\quad\fi
+     \insertframenumber/\inserttotalframenumber}%
+    \hspace*{\dimexpr0.3cm+0.3333em}%
+  \end{beamercolorbox}%
 }
 
 % - - - - - - - - - - - -

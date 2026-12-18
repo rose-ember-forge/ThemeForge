@@ -253,9 +253,10 @@
         \themeforge@ifblank{\insertsubtitle}{}{%
             \vskip1ex
             {\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par}}
-        \vskip3ex
-        \fabrica@ornament[5em]\par
-        \vskip3ex
+        \themeforge@ifblank{\inserttitle}{}{%
+            \vskip3ex
+            \fabrica@ornament[5em]\par
+            \vskip3ex}
         {\usebeamerfont{author}\usebeamercolor[fg]{author}\insertauthor\par}
         \vskip0.6ex
         {\usebeamerfont{date}\usebeamercolor[fg]{date}\insertdate\par}
@@ -293,14 +294,16 @@
 % 7. Footline 
 % - - - - - - - - - - - -
 
+% Progress bar from two plain rules: much cheaper than a TikZ picture per page
 \newcommand{\fabrica@progressbar}{%
-    \pgfmathsetmacro\fabrica@ratio{%
-        min(1,\insertframenumber/max(1,\inserttotalframenumber))
-    }%
-    \begin{tikzpicture}
-        \fill[FabricaRule] (0,0) rectangle (\paperwidth,1pt);
-        \fill[FabricaAccent] (0,0) rectangle ({\fabrica@ratio*\paperwidth},1pt);
-    \end{tikzpicture}}
+    \pgfmathsetlengthmacro\fabrica@done{%
+        \paperwidth*min(1,\insertframenumber/max(1,\inserttotalframenumber))}%
+    \hbox to\paperwidth{\rlap{\color{FabricaRule}\rule{\paperwidth}{1pt}}%
+        \color{FabricaAccent}\rule{\fabrica@done}{1pt}\hfil}}
+
+% The accent dot between title and frame number, drawn once
+\newsavebox\fabrica@dot
+\AtBeginDocument{\sbox\fabrica@dot{\usebeamerfont{footline}\tikz\fill[FabricaAccent] (0,0) circle (0.12em);}}
 
 \setbeamertemplate{footline}{%
     \begin{beamercolorbox}[
@@ -310,7 +313,7 @@
         center
     ]{footline}
         \usebeamerfont{footline}
-        \themeforge@short{0.7\textwidth}{\beamer@shorttitle}\enspace\raisebox{0.35ex}{\tikz\fill[FabricaAccent] (0,0) circle (0.12em);}\enspace\insertframenumber
+        \themeforge@short{0.7\textwidth}{\beamer@shorttitle}\enspace\raisebox{0.35ex}{\usebox\fabrica@dot}\enspace\insertframenumber
     \end{beamercolorbox}%
     \iffabrica@progressbar\par\nointerlineskip\fabrica@progressbar\fi
 }
@@ -345,14 +348,21 @@
 % - - - - - - - - - - - -
 
 % Itemize list, three levels
+% Level 1 is a plain rule. Levels 2 and 3 are drawn once, in their own level's
+% font, and reused from a box: one TikZ picture per bullet slows long decks.
+\newsavebox\fabrica@bulletii \newsavebox\fabrica@bulletiii
+\AtBeginDocument{%
+    \sbox\fabrica@bulletii{\usebeamerfont*{itemize subitem}\tikz\fill[FabricaAccent] (0,0) circle (0.13em);}%
+    \sbox\fabrica@bulletiii{\usebeamerfont*{itemize subsubitem}\tikz\draw[FabricaAccent, line width = 0.4pt] (0,0) circle (0.12em);}%
+}
 \setbeamertemplate{itemize item}{%
-    \raisebox{0.5ex}{\tikz\fill[FabricaAccent] (0,0) rectangle (0.65em,0.09em);}
+    \raisebox{0.5ex}{{\color{FabricaAccent}\rule{0.65em}{0.09em}}}
 }
 \setbeamertemplate{itemize subitem}{%
-    \raisebox{0.45ex}{\tikz\fill[FabricaAccent] (0,0) circle (0.13em);}
+    \raisebox{0.45ex}{\usebox\fabrica@bulletii}
 }
 \setbeamertemplate{itemize subsubitem}{%
-    \raisebox{0.45ex}{\tikz\draw[FabricaAccent, line width = 0.4pt] (0,0) circle (0.12em);}
+    \raisebox{0.45ex}{\usebox\fabrica@bulletiii}
 }
 
 % Enumerate list, three levels
@@ -362,11 +372,11 @@
 }}
 \setbeamertemplate{enumerate subitem}{{%
     \usebeamercolor[fg]{structure}%
-    \rmfamily\itshape\insertsubenumlabel
+    \rmfamily\itshape\alph{enumii})
 }}
 \setbeamertemplate{enumerate subsubitem}{{%
     \usebeamercolor[fg]{structure}%
-    \rmfamily\itshape\insertsubsubenumlabel
+    \rmfamily\itshape\roman{enumiii}.
 }}
 
 \setlength{\leftmargini}{1.4em}

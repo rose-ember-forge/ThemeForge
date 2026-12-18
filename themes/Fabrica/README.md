@@ -41,7 +41,7 @@ Options go in square brackets before the theme name:
 | Option        | Values                     | Default          | What it does                                                                                         |
 | ------------- | -------------------------- | ---------------- | ---------------------------------------------------------------------------------------------------- |
 | `variant`     | `paper`, `linen`, `walnut` | `paper`          | Colour scheme                                                                                        |
-| `accent`      | Hex code, without `#`      | variant's accent | Replaces the accent colour                                                                           |
+| `accent`      | Hex code without `#`, or a colour name such as `teal` | variant's accent | Replaces the accent colour                                                                           |
 | `body`        | `serif`/`sans`             | `serif`          | Typeface for the body text. Titles stay serif regardless.                                            |
 | `progressbar` | `true`/`false`             | `false`          | A hairlines progress bar along the bottom of each slide                                              |
 | `sectionpage` | `true`/`false`             | `true`           | A divider slide at every `\section`                                                                  |
@@ -160,7 +160,7 @@ The title sits on the left. The current section's name sits on the same line, on
 
 
 
-The running head uses the short section name, so give  long ones a short form: `\section[Short]{Long name}`
+The running head uses the short section name, so give  long ones a short form: `\section[Short]{Long name}`. A long title and a long running head each wrap in their own column, so they never run into each other.
 
 
 
@@ -182,11 +182,11 @@ Subsections are indented under their section.
 
 ### Lists
 
-| Level | `ìtemize`           | `enumerate`                |
+| Level | `itemize`           | `enumerate`                |
 | ----- | ------------------- | -------------------------- | 
 | 1     | short dash, accent  | `1.` italic serif, accent  |
-| 2     | small dot, accent   | `1` italic serif, accent  |
-| 3     | open ring, accent   | `1` italic serif, accent  |
+| 2     | small dot, accent   | `a)` italic serif, accent  |
+| 3     | open ring, accent   | `i.` italic serif, accent  |
 
 List numbers stay serif even with `body=sans`. Overlays such as `\pause` and `\item<2->` work as usual.
 
@@ -222,7 +222,11 @@ Captions are numbered and set in small italics, ith the word "Figure" or "Table"
 
 ### Maths
 
-Maths is set in Libertinus Math, the maths companion of Libertinus Serif, so formulae match th etext. With XeLaTeX and LuaLaTeX, Fabrica loads `unicode-math` for this.
+Maths is set in Libertinus Math, the maths companion of Libertinus Serif, so formulae match th etext. With XeLaTeX and LuaLaTeX, Fabrica loads `unicode-math` for this. In that case, maths in a section title needs a plain-text version for the PDF bookmarks:
+
+```latex
+\section{\texorpdfstring{$\alpha$}{alpha}-stable laws}
+```
 
 For modifying this and other fonts in the theme, set `fonts=false` and load your own. (See [Your Own Font](#your-own-font))
 
@@ -282,5 +286,10 @@ Add `\setsansfont{...}` as well if you use `body=sans`.
 | `! Illegal parameter number in definition of \reserved@a` | You wrote the accent with a `#`. Write only the six hex digits: `accent=7A2333`. |
 | `body=` seems to do nothing | Only `body=sans` changes anything. Any other value keeps the serif body. |
 | Accent text is hard to read, especially in block titles | Your accent is too light for `paper`/`linen` (or too dark for `walnut`). See [Choosing an accent](#choosing-an-accent). |
-| Footer title runs off the slide | The title is too long. Use `\title[Short]{Long title}`. |
+| Footer title ends in "…" | The title is too long for the footer. Use `\title[Short]{Long title}`. |
 | The progress bar is empty | Compile a second time. |
+| `! Improper alphabetic constant` at a `\section` (XeLaTeX, LuaLaTeX) | The section title has maths in it. Wrap it: `\texorpdfstring{$\alpha$}{alpha}` (see [Maths](#maths)). |
+| `Warning: Unknown option '...' ignored` | Check the spelling against [Options](#options). Fabrica ignores options it doesn't know. |
+| `! Missing number, treated as zero` after setting `accent` | Use six hex digits or a plain colour name such as `teal`. Mixes like `teal!70!black` don't work as an option; use `\colorlet{FabricaAccent}{teal!70!black}` after `\usetheme` instead. |
+| Title page runs off the top or bottom of the slide | Too many authors or institutes. About four authors and two institutes fit at 16:9, fewer at 4:3. |
+| Compile times out on Overleaf (free plan: 10 seconds) | Long decks get close to the limit. Compile with pdfLaTeX, which is faster than XeLaTeX. A deck of 70+ slides may still need to be split. |
