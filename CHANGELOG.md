@@ -4,6 +4,20 @@ Changes to the ThemeForge repository and website, one entry per release.
 Each theme keeps its own changelog in `themes/<Theme>/CHANGELOG.md`,
 with its own version number. Releases are named by date.
 
+## [2026-12-18]
+
+### Themes in this release
+- [Meridian 0.3.0](themes/Meridian/CHANGELOG.md): colour names for `accent`,
+  footer and list fixes, faster compiles.
+- [Fabrica 0.3.0](themes/Fabrica/CHANGELOG.md): frame titles no longer
+  collide with section names, list fixes, faster compiles.
+- [Shebang 0.2.0](themes/Shebang/CHANGELOG.md): fixes for line breaks in
+  authors and for maths under XeLaTeX, shorter paths, faster compiles.
+
+### Changed
+- READMEs: new troubleshooting rows (unknown options, accent names, long
+  author lists, Overleaf's 10-second free compile limit).
+
 ## [2026-12-04]
 
 ### Themes in this release
