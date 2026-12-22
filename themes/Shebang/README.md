@@ -7,7 +7,7 @@ Shebang is a terminal theme. Every slide is set in a monospace font. The frame t
 \usetheme{Shebang}
 ```
 
-Version 0.1 (December 2026). Works with pdfLaTeX, XeLaTeX, and LuaLaTeX.
+Version 0.2.0 (December 2026). Works with pdfLaTeX, XeLaTeX, and LuaLaTeX.
 
 
 

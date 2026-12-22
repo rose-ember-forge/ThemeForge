@@ -6,6 +6,10 @@ and Shebang uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+Nothing here at the moment
+
+## [0.2.0] - 2026-12-22
+
 ### Added
 - `accent` also takes a colour name such as `teal`, besides a hex code.
 - A warning for options Shebang doesn't know, such as a misspelt `progresbar`. They used to be ignored without a word.
@@ -27,4 +31,5 @@ and Shebang uses [Semantic Versioning](https://semver.org/).
 - Options: `variant`, `accent`, `progressbar` (a terminal-style` [####......]` bar in the footer), `sectionpage` and `fonts` (IBM Plex Mono for text, newtxmath for maths).
 
 [Unreleased]: https://github.com/rose-ember-forge/ThemeForge/compare/2026-12-04...HEAD
+[0.2.0]: https://github.com/rose-ember-forge/ThemeForge/releases/tag/2026-12-04...2026-12-22
 [0.1.0]: https://github.com/rose-ember-forge/ThemeForge/releases/tag/2026-12-04

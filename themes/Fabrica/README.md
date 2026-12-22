@@ -7,7 +7,7 @@ Fabrica is an editorial theme set in a serif typeface and warm paper tones. It h
 \usetheme{Fabrica}
 ```
 
-Version 0.2 (December 2026). Works with pdfLaTeX, XeLaTeX, and LuaLaTeX.
+Version 0.3.0 (December 2026). Works with pdfLaTeX, XeLaTeX, and LuaLaTeX.
 
 ## Fonts
 

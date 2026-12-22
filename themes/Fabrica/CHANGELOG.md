@@ -6,6 +6,10 @@ and Fabrica uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+Nothing here at the moment.
+
+## [0.3.0] - 2026-12-22
+
 ### Added
 - `accent` also takes a colour name such as `teal`, besides a hex code.
 - A warning for options Fabrica doesn't know, such as a misspelt `progresbar`. They used to be ignored without a word.
@@ -34,6 +38,7 @@ and Fabrica uses [Semantic Versioning](https://semver.org/).
 ### Added
 - First release, with the paper, linen and walnut variants.
 
-[Unreleased]: https://github.com/rose-ember-forge/ThemeForge/compare/2026-11-28...HEAD
+[Unreleased]: https://github.com/rose-ember-forge/ThemeForge/compare/2026-12-22...HEAD
+[0.3.0]: https://github.com/rose-ember-forge/ThemeForge/compare/2026-11-28...2026-12-22
 [0.2.0]: https://github.com/rose-ember-forge/ThemeForge/compare/v0.1...2026-11-28
 [0.1.0]: https://github.com/rose-ember-forge/ThemeForge/releases/tag/v0.1

@@ -4,7 +4,7 @@ Changes to the ThemeForge repository and website, one entry per release.
 Each theme keeps its own changelog in `themes/<Theme>/CHANGELOG.md`,
 with its own version number. Releases are named by date.
 
-## [2026-12-18]
+## [2026-12-22]
 
 ### Themes in this release
 - [Meridian 0.3.0](themes/Meridian/CHANGELOG.md): colour names for `accent`,
@@ -66,5 +66,6 @@ First release, tagged `v0.1`.
   horizon, dark to nadir.
 - 2026-10-22: First push to GitHub, with Meridian, Atelier and OldMoney.
 
+[2026-12-22]: https://github.com/rose-ember-forge/ThemeForge/compare/2026-12-04...2026-12-22
 [2026-12-04]: https://github.com/rose-ember-forge/ThemeForge/compare/v0.1...2026-12-04
 [2026-11-14]: https://github.com/rose-ember-forge/ThemeForge/releases/tag/v0.1
